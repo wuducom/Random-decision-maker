@@ -1,0 +1,76 @@
+/* 中栏：抽签舞台 */
+
+/* 模式 Tab */
+.stage-tabs { padding: 8px 12px 0; flex-shrink: 0; }
+.stage-body { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; overflow: hidden; }
+
+/* === 转盘 === */
+.wheel-wrap { position: relative; width: 280px; height: 280px; }
+.wheel-svg {
+  width: 280px; height: 280px; transform-origin: 50% 50%;
+  transition: transform 3.5s cubic-bezier(0.17, 0.67, 0.2, 1);
+  filter: drop-shadow(0 4px 12px rgba(0,0,0,0.15));
+}
+.wheel-svg.no-transition { transition: none; }
+.wheel-pointer {
+  position: absolute; top: -4px; left: 50%; transform: translateX(-50%);
+  width: 0; height: 0; border-left: 12px solid transparent; border-right: 12px solid transparent;
+  border-top: 20px solid #ef4444; z-index: 5;
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,0.3));
+}
+.wheel-center {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+  width: 36px; height: 36px; border-radius: 50%; background: #fff;
+  border: 3px solid var(--primary); display: grid; place-items: center;
+  font-size: 16px; z-index: 4; box-shadow: var(--shadow-md);
+}
+
+/* === 骰子 === */
+.dice-wrap { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 20px; padding: 40px 20px; }
+.dice {
+  width: 110px; height: 110px; border-radius: 18px; background: #fff;
+  box-shadow: var(--shadow-card); border: 3px solid #111827;
+  display: grid; place-items: center; font-size: 50px; justify-self: end;
+}
+.dice.shake { animation: dice-shake 0.7s ease-in-out; }
+@keyframes dice-shake {
+  0%,100% { transform: none; }
+  20% { transform: translate(-6px,-4px) rotate(-10deg); }
+  40% { transform: translate(6px,2px) rotate(10deg); }
+  60% { transform: translate(-4px,6px) rotate(-8deg); }
+  80% { transform: translate(4px,-6px) rotate(8deg); }
+}
+.name-display {
+  font-size: 22px; font-weight: 700; color: var(--text); padding: 12px;
+  min-height: 60px; display: flex; align-items: center; justify-content: center;
+  text-align: center;
+}
+.name-display.flash { animation: name-flash 0.12s linear infinite alternate; }
+@keyframes name-flash { from { opacity: 0.2; } to { opacity: 1; } }
+.name-display.locked { color: var(--primary); }
+
+/* === 滚动 === */
+.scroll-wrap {
+  position: relative; width: 280px; height: 300px;
+  border: 1px solid var(--border); border-radius: var(--r-xl);
+  overflow: hidden; background: var(--bg-soft);
+}
+.scroll-mask {
+  position: absolute; inset: 0; pointer-events: none; z-index: 2;
+  background: linear-gradient(to bottom, var(--bg) 0%, transparent 25%, transparent 75%, var(--bg) 100%);
+}
+.scroll-list { position: absolute; left: 0; right: 0; top: 0; display: flex; flex-direction: column; will-change: transform; }
+.scroll-row {
+  height: 50px; line-height: 50px; text-align: center;
+  font-size: 18px; color: var(--text-soft); padding: 0 20px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.scroll-row.hit { color: var(--danger); font-weight: 700; background: var(--danger-bg); }
+.scroll-frame {
+  position: absolute; left: 8px; right: 8px; top: calc(50% - 26px); height: 52px;
+  border: 2px solid #ef4444; border-radius: var(--r-8); z-index: 3; pointer-events: none;
+  box-shadow: inset 0 0 0 3px #fff, 0 0 0 3px #fecaca;
+}
+
+/* 空候选池提示 */
+.empty-pool { color: var(--text-faint); font-size: 14px; text-align: center; padding: 40px 20px; }

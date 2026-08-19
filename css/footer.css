@@ -1,0 +1,12 @@
+/* 底栏 */
+.footer-left { display: flex; align-items: center; gap: 8px; }
+.footer-left .select { min-width: 140px; }
+
+.footer-center { display: flex; align-items: center; gap: 8px; }
+
+.footer-right { display: flex; align-items: center; }
+.footer-right .draw-btn {
+  min-width: 160px; justify-content: center;
+}
+.footer-right .draw-btn.stop-btn { background: var(--danger); }
+.footer-right .draw-btn.stop-btn:hover { background: #dc2626; }

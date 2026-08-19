@@ -1,0 +1,67 @@
+/* 左栏：分类列表 + 选项列表 */
+
+/* 通用列标题 */
+.col-header {
+  padding: 10px 16px; font-size: 13px; font-weight: 600; color: var(--text-soft);
+  display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 1px solid var(--border); flex-shrink: 0;
+}
+
+/* 分类列表 */
+.cat-list { flex-shrink: 0; border-bottom: 1px solid var(--border); }
+.cat-row {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 16px; cursor: pointer; transition: background 0.1s;
+  border-left: 3px solid transparent; position: relative;
+}
+.cat-row:hover { background: var(--bg-hover); }
+.cat-row.cat-active { background: var(--primary-light); border-left-color: var(--primary); }
+.cat-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.cat-name { flex: 1; font-size: 13px; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cat-row .row-actions { display: flex; gap: 2px; opacity: 0; transition: opacity 0.1s; }
+.cat-row:hover .row-actions { opacity: 1; }
+.cat-row .row-actions button {
+  border: none; background: transparent; cursor: pointer; padding: 2px 4px;
+  font-size: 14px; border-radius: var(--r-4); color: var(--text-soft);
+}
+.cat-row .row-actions button:hover { background: rgba(0,0,0,0.08); color: var(--text); }
+.cat-row .row-actions .del-btn:hover { color: var(--danger); }
+
+/* 选项列表 */
+.item-list { flex: 1; overflow-y: auto; }
+.item-row {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 16px; transition: background 0.1s;
+  border-bottom: 1px solid var(--bg-soft);
+}
+.item-row:hover { background: var(--bg-hover); }
+.item-row.inactive { opacity: 0.45; }
+.item-row.inactive .item-name { text-decoration: line-through; }
+.item-grip { color: var(--text-faint); font-size: 10px; cursor: default; flex-shrink: 0; }
+.item-name { flex: 1; font-size: 13px; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.item-cat-badge {
+  font-size: 10px; padding: 1px 6px; border-radius: 10px;
+  background: var(--bg-soft); color: var(--text-soft); flex-shrink: 0;
+}
+.item-row .row-actions { display: flex; gap: 2px; opacity: 0; transition: opacity 0.1s; }
+.item-row:hover .row-actions { opacity: 1; }
+.item-row .row-actions button {
+  border: none; background: transparent; cursor: pointer; padding: 2px 4px;
+  font-size: 14px; border-radius: var(--r-4); color: var(--text-soft);
+}
+.item-row .row-actions button:hover { background: rgba(0,0,0,0.08); color: var(--text); }
+.item-row .row-actions .del-btn:hover { color: var(--danger); }
+
+/* 新增按钮 */
+.add-btn {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 4px 10px; border: 1px dashed var(--border-strong); border-radius: var(--r-8);
+  background: transparent; cursor: pointer; font-family: var(--font);
+  font-size: 12px; color: var(--text-soft); transition: 0.15s;
+}
+.add-btn:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-light); }
+
+/* 空状态 */
+.empty-state {
+  padding: 20px 16px; text-align: center; color: var(--text-faint); font-size: 13px;
+}

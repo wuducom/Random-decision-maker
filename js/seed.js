@@ -188,6 +188,10 @@ export function getDefaultData() {
         food:  '__all__',
         place: '__all__',
         game:  '__all__'
+      },
+      panelWidths: {
+        left: 300,
+        right: 280
       }
     }
   };

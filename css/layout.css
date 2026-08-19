@@ -46,19 +46,28 @@ html, body {
 /* 主内容区三栏 */
 .main {
   display: grid;
-  grid-template-columns: 32% 36% 32%;
-  gap: 1px; background: var(--border);
+  grid-template-columns: var(--panel-left-w, 300px) 5px 1fr 5px var(--panel-right-w, 280px);
   overflow: hidden;
+  position: relative;
 }
 
 .col {
   background: var(--bg); overflow-y: auto; overflow-x: hidden;
   display: flex; flex-direction: column;
+  min-width: 0;
 }
 
-.col-left { border-right: 1px solid var(--border); }
-.col-mid { display: flex; flex-direction: column; }
-.col-right { border-left: 1px solid var(--border); }
+.col-left { border-right: none; }
+.col-mid { display: flex; flex-direction: column; overflow: hidden; }
+.col-right { border-left: none; }
+
+/* 拖拽分割条 */
+.resizer {
+  width: 5px; cursor: col-resize; background: var(--border);
+  flex-shrink: 0; position: relative; z-index: 5;
+  transition: background 0.15s;
+}
+.resizer:hover, .resizer.dragging { background: var(--primary); }
 
 /* 底栏 */
 .footer {

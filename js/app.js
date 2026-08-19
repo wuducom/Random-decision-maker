@@ -6,6 +6,7 @@ import * as panel from './render/panel.js';
 import * as stage from './render/stage.js';
 import * as footer from './render/footer.js';
 import * as result from './render/result.js';
+import { initResizers } from './render/resizer.js';
 
 // 渲染所有区域
 export function renderAll() {
@@ -15,6 +16,7 @@ export function renderAll() {
   stage.renderStage();
   footer.renderFooter();
   result.renderEmpty();
+  initResizers();
 }
 
 // 切换模块时重渲染

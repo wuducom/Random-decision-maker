@@ -27,6 +27,7 @@ const PRECACHE_URLS = [
   './js/render/footer.js',
   './js/render/result.js',
   './js/render/modal.js',
+  './js/render/resizer.js',
   './js/draw/wheel.js',
   './js/draw/dice.js',
   './js/draw/scroll.js'

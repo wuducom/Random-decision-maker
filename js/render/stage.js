@@ -25,6 +25,10 @@ export function renderStage() {
     tab.addEventListener('click', () => {
       const m = tab.dataset.mode;
       if (m === mode) return;
+      // 切换前清理 scroll 模式的 RAF
+      if (mode === 'scroll') {
+        import('../draw/scroll.js').then(s => s.cleanupScroll());
+      }
       state.setMode(m);
       topbar.flashSaved();
       renderStage();

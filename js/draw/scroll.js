@@ -1,5 +1,4 @@
 // 📜 滚动抽签模式：无缝 RAF 滚动 + 手动停止 + 红框命中
-import * as stage from '../render/stage.js';
 
 const ROW_HEIGHT = 50;
 const REPEAT_COUNT = 5; // 重复份数，保证无缝
@@ -10,11 +9,23 @@ let state = {
   speed: 3.2
 };
 
+// 停止滚动并清理 RAF（切换模式时调用）
+export function cleanupScroll() {
+  state.running = false;
+  if (state.rafId) {
+    cancelAnimationFrame(state.rafId);
+    state.rafId = null;
+  }
+}
+
 export function renderScrollStage(candidates) {
   const bodyEl = document.querySelector('[data-role="stage-body"]');
   if (!bodyEl) return;
   const N = candidates.length;
   if (N === 0) return;
+
+  // 先清理旧状态
+  cleanupScroll();
 
   // 生成重复 5 份的列表
   let rowsHtml = '';
@@ -33,9 +44,7 @@ export function renderScrollStage(candidates) {
   `;
 
   // 重置状态
-  state.running = false;
   state.yOffset = 0;
-  state.rafId = null;
   const listEl = bodyEl.querySelector('[data-role="scroll-list"]');
   if (listEl) listEl.style.transform = 'translateY(0px)';
 }
@@ -50,9 +59,6 @@ export function startScrolling(candidates, onStart, onResult) {
   state.running = true;
   state.yOffset = 0;
   state.speed = 3.2;
-
-  // 按钮变停止
-  stage.setDrawBtnText('⏹ 停止', true);
 
   if (onStart) onStart();
 
@@ -74,7 +80,10 @@ export function startScrolling(candidates, onStart, onResult) {
 export function stopScrolling(candidates, onResult) {
   if (!state.running) return;
   state.running = false;
-  if (state.rafId) cancelAnimationFrame(state.rafId);
+  if (state.rafId) {
+    cancelAnimationFrame(state.rafId);
+    state.rafId = null;
+  }
 
   const listEl = document.querySelector('[data-role="scroll-list"]');
   if (!listEl || candidates.length === 0) return;
@@ -134,16 +143,12 @@ export function stopScrolling(candidates, onResult) {
       const rows = listEl.querySelectorAll('.scroll-row');
       rows.forEach(row => {
         const idx = parseInt(row.dataset.idx);
-        const copy = parseInt(row.dataset.copy);
         if (idx === hitRowIdx) {
           row.classList.add('hit');
         } else {
           row.classList.remove('hit');
         }
       });
-
-      // 按钮恢复
-      stage.setDrawBtnText('🎰 开始抽签', false);
 
       if (onResult) onResult(winner);
     }

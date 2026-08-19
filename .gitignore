@@ -21,3 +21,7 @@ Desktop.ini
 # 临时文件
 *.tmp
 *.bak
+
+# 安装包
+*.msi
+*.zip

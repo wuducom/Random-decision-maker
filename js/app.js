@@ -40,5 +40,5 @@ export function onDataChanged() {
 (async function main() {
   await state.load();
   renderAll();
-  console.log('随机抉择器已启动');
+
 })();

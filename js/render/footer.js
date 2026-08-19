@@ -52,18 +52,14 @@ export function renderFooter() {
     bindDrawButton(drawBtn);
   }
 
-  // 监听模式切换事件
-  document.addEventListener('mode-changed', () => {
-    const newMode = state.getMode();
-    const newPool = state.getCandidatePool();
-    const btn = el.querySelector('[data-role="draw-btn"]');
-    if (btn) {
-      btn.innerHTML = '🎰 开始抽签';
-      btn.classList.remove('stop-btn');
-      btn.disabled = newPool.length === 0;
-      if (!btn.disabled) bindDrawButton(btn);
-    }
-  }, { once: true });
+  // 监听模式切换事件 — 完整重渲染底栏（更新模式标签 + 重新绑定按钮）
+  // 先移除旧监听器避免重复绑定
+  document.removeEventListener('mode-changed', onModeChanged);
+  document.addEventListener('mode-changed', onModeChanged);
+}
+
+function onModeChanged() {
+  renderFooter();
 }
 
 let currentDrawHandler = null;

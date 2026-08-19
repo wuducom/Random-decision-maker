@@ -28,6 +28,14 @@ html, body {
 }
 .topbar .save-state.saved-ok { color: #6ee7b7; opacity: 1; }
 .topbar .save-state .browser-hint { font-size: 10px; opacity: 0.6; margin-left: 8px; }
+.topbar-right { display: flex; align-items: center; gap: 8px; -webkit-app-region: no-drag; }
+.topbar-toggle {
+  width: 28px; height: 28px; border: 1px solid rgba(255,255,255,0.3);
+  border-radius: var(--r-4); background: rgba(255,255,255,0.1);
+  color: #fff; cursor: pointer; font-size: 12px; line-height: 1;
+  display: grid; place-items: center; transition: background 0.15s;
+}
+.topbar-toggle:hover { background: rgba(255,255,255,0.25); }
 
 /* 主体行 */
 .body-row {

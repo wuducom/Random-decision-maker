@@ -14,6 +14,7 @@ export function initResizers() {
 
   // 从 localStorage 读取保存的宽度并应用
   applyWidths();
+  applyPanelVisibility();
 
   const leftHandle = document.querySelector('[data-role="resizer-left"]');
   const rightHandle = document.querySelector('[data-role="resizer-right"]');
@@ -24,6 +25,42 @@ export function initResizers() {
   if (rightHandle) {
     rightHandle.addEventListener('mousedown', (e) => startDrag(e, 'right'));
   }
+}
+
+// 应用面板可见性（显示/隐藏）
+export function applyPanelVisibility() {
+  const data = state.getData();
+  if (!data || !data.ui || !data.ui.panelVisible) return;
+  const mainEl = document.querySelector('.main');
+  if (!mainEl) return;
+
+  const leftVisible = data.ui.panelVisible.left !== false;
+  const rightVisible = data.ui.panelVisible.right !== false;
+
+  const leftCol = document.querySelector('[data-role="panel"]');
+  const leftResizer = document.querySelector('[data-role="resizer-left"]');
+  const rightCol = document.querySelector('[data-role="result"]');
+  const rightResizer = document.querySelector('[data-role="resizer-right"]');
+
+  if (leftCol) leftCol.style.display = leftVisible ? '' : 'none';
+  if (leftResizer) leftResizer.style.display = leftVisible ? '' : 'none';
+  if (rightCol) rightCol.style.display = rightVisible ? '' : 'none';
+  if (rightResizer) rightResizer.style.display = rightVisible ? '' : 'none';
+
+  // 动态调整 grid-template-columns
+  const leftW = data.ui.panelWidths?.left || 300;
+  const rightW = data.ui.panelWidths?.right || 280;
+  let cols;
+  if (leftVisible && rightVisible) {
+    cols = `${leftW}px 5px 1fr 5px ${rightW}px`;
+  } else if (leftVisible && !rightVisible) {
+    cols = `${leftW}px 5px 1fr`;
+  } else if (!leftVisible && rightVisible) {
+    cols = `1fr 5px ${rightW}px`;
+  } else {
+    cols = `1fr`;
+  }
+  mainEl.style.gridTemplateColumns = cols;
 }
 
 function applyWidths() {

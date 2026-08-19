@@ -192,6 +192,10 @@ export function getDefaultData() {
       panelWidths: {
         left: 300,
         right: 280
+      },
+      panelVisible: {
+        left: true,
+        right: true
       }
     }
   };

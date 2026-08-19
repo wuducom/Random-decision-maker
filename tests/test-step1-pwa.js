@@ -148,16 +148,16 @@ describe('步骤1：PWA 三件套', () => {
       batContent = readFileSync(batPath, 'utf-8');
     });
 
-    test('使用 python http.server', () => {
-      assert.match(batContent, /http\.server/);
+    test('使用 node server.js 启动', () => {
+      assert.match(batContent, /node\s+server\.js/);
     });
 
     test('绑定 127.0.0.1', () => {
       assert.match(batContent, /127\.0\.0\.1/);
     });
 
-    test('有 Python 缺失检测逻辑', () => {
-      assert.match(batContent, /where\s+python|python\.org/i);
+    test('有 Node.js 缺失检测逻辑', () => {
+      assert.match(batContent, /where\s+node/i);
     });
   });
 });
